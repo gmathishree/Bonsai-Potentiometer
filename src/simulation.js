@@ -265,6 +265,9 @@
       p.y += p.vy * dt;
       p.vy += 35 * dt;
     }
+    if (state.particles.length > 140) {
+      state.particles.splice(0, state.particles.length - 140);
+    }
 
     if (state.timeRemaining <= 0 && state.status === GameState.STATUS.PLAYING) {
       GameState.markLose(state, "Terrace timer expired before Twin Motors locked!");

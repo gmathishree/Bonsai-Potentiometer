@@ -72,7 +72,7 @@
         applyPointerToSlider("trim", pt);
       } else {
         // Clicking an overgrown branch knot or the Prune button area triggers canopy prune pulse
-        const pruneHit = pt.x >= 1060 && pt.x <= 1235 && pt.y >= 605 && pt.y <= 675;
+        const pruneHit = pt.x >= 1058 && pt.x <= 1216 && pt.y >= 582 && pt.y <= 680;
         const knotHit = state.knots.some((k) => Math2D.dist(pt, k) <= k.radius + 14);
         if (pruneHit || knotHit) {
           Potentiometer.triggerCanopyPrunePulse(state, { onPrune: actions.onPrune });
@@ -88,12 +88,31 @@
       }
     }
 
+    function updateHoverCursor(state, pt) {
+      if (!canvas.style) return;
+      if (!state || state.status !== GameState.STATUS.PLAYING) {
+        canvas.style.cursor = "default";
+        return;
+      }
+      const bounds = state.potentiometerBounds;
+      if (hitTestTrack(pt, bounds.wiperTrack) || hitTestTrack(pt, bounds.trimTrack)) {
+        canvas.style.cursor = "ew-resize";
+        return;
+      }
+      const pruneHit = pt.x >= 1058 && pt.x <= 1216 && pt.y >= 582 && pt.y <= 680;
+      const knotHit = state.knots.some((k) => Math2D.dist(pt, k) <= k.radius + 14);
+      canvas.style.cursor = pruneHit || knotHit ? "pointer" : "default";
+    }
+
     function onPointerMove(e) {
-      if (!draggingSlider) return;
       const state = getState();
       if (!state) return;
       const pt = toWorldCoords(canvas, e.clientX, e.clientY, state.worldWidth, state.worldHeight);
-      applyPointerToSlider(draggingSlider, pt);
+      if (draggingSlider) {
+        applyPointerToSlider(draggingSlider, pt);
+      } else {
+        updateHoverCursor(state, pt);
+      }
     }
 
     function onPointerUp() {

@@ -174,10 +174,12 @@
     ctx.fillRect(wiperPos.x - 2, wiperPos.y - 9, 4, 18);
 
     // Rail label
+    const splitA = Math.round((1 - state.wiperRatio) * 100);
+    const splitB = 100 - splitA;
     ctx.fillStyle = "#d7dfd3";
     ctx.font = "bold 12px Segoe UI, sans-serif";
     ctx.textAlign = "left";
-    ctx.fillText("CANOPY VOLTAGE WIPER (A / D or Drag)", wTrack.x1, wTrack.y - 20);
+    ctx.fillText("CANOPY VOLTAGE WIPER (A / D or Drag) — " + splitA + "% / " + splitB + "%", wTrack.x1, wTrack.y - 20);
 
     // Secondary Trim / Angle Rail
     RenderTerrace.drawRoundedRect(ctx, tTrack.x1 - 6, tTrack.y - 5, tTrack.x2 - tTrack.x1 + 12, 10, 5);
@@ -187,13 +189,19 @@
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    // Center trim tick
+    // Center trim tick (plus guided target label in Level 1)
     const centerTrimX = Math2D.lerp(tTrack.x1, tTrack.x2, 0.5);
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+    ctx.strokeStyle = state.isGuided ? "rgba(143, 209, 106, 0.85)" : "rgba(255, 255, 255, 0.35)";
     ctx.beginPath();
     ctx.moveTo(centerTrimX, tTrack.y - 10);
     ctx.lineTo(centerTrimX, tTrack.y + 10);
     ctx.stroke();
+    if (state.isGuided) {
+      ctx.fillStyle = "#9ee87e";
+      ctx.font = "600 10px Segoe UI, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("BANK TRIM (50%)", centerTrimX, tTrack.y + 22);
+    }
 
     if (state.activeSlider === "trim") {
       ctx.fillStyle = "rgba(143, 209, 106, 0.22)";
