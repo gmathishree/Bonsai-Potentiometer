@@ -1,0 +1,19 @@
+{
+  "name": "bonsai-potentiometer",
+  "version": "1.0.0",
+  "description": "G1010: Bonsai Potentiometer - 2D HTML5 Canvas resource management game",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/game.test.js tests/dom.test.js",
+    "serve": "python -m http.server 8080"
+  },
+  "keywords": [
+    "html5-canvas",
+    "game",
+    "resource-management",
+    "bonsai",
+    "potentiometer"
+  ],
+  "author": "gmathishree",
+  "license": "MIT"
+}
