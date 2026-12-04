@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G1010: Bonsai Potentiometer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell" aria-label="Bonsai Potentiometer Game">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="badge-code">G1010</span>
+        <h1>Bonsai Potentiometer</h1>
+      </div>
+      <div class="top-controls">
+        <button id="btn-level-1" class="chip-btn active" type="button" title="Select Level 1 (Key 1)">Level 1: Calm Terrace</button>
+        <button id="btn-level-2" class="chip-btn" type="button" title="Select Level 2 (Key 2)">Level 2: Split Lanes</button>
+        <button id="btn-restart" class="chip-btn" type="button" title="Instant Restart (Key R)">Restart (R)</button>
+        <button id="btn-pause" class="chip-btn" type="button" title="Pause / Resume (Key P)">Pause (P)</button>
+        <button id="btn-mute" class="chip-btn" type="button" title="Toggle Sound (Key M)">Sound: On</button>
+      </div>
+    </header>
+
+    <section class="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Bonsai Terrace Canvas"></canvas>
+
+      <div id="screen-overlay" class="overlay visible" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="overlay-card">
+          <p id="overlay-eyebrow" class="eyebrow">Canopy-Pruning Resource Management</p>
+          <h2 id="overlay-title">Bonsai Potentiometer</h2>
+          <p id="overlay-description" class="overlay-desc">
+            Slide the wiper contacts along the canopy-pruning potentiometer arrays to divide 12.0V
+            precisely between Twin Motors using only indirect rebounds off angled bumper walls,
+            while steering clear of overgrowing branch knots.
+          </p>
+          <div id="overlay-metrics" class="overlay-metrics hidden"></div>
+          <ul id="overlay-tips" class="overlay-tips">
+            <li><strong>Mouse:</strong> Drag or click potentiometer wiper rails to divide voltage &amp; tune bank angle.</li>
+            <li><strong>Keyboard:</strong> <code>A/D</code> or <code>←/→</code> Voltage Wiper, <code>W/S</code> or <code>↑/↓</code> Trim Angle, <code>Space</code> Prune Pulse, <code>R</code> Instant Restart.</li>
+            <li><strong>Rule:</strong> Direct paths are stone-shielded — pulses must bounce off angled bumper walls!</li>
+          </ul>
+          <div class="overlay-actions">
+            <button id="btn-primary-action" class="primary-btn" type="button">Start Level 1</button>
+            <button id="btn-secondary-action" class="secondary-btn" type="button">Jump to Level 2</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom-hint" aria-live="polite">
+      <span id="status-hint">Drag wiper rails or press A/D &amp; W/S. Reach both motor target windows simultaneously via indirect rebounds.</span>
+    </footer>
+  </main>
+
+  <script defer src="src/math.js"></script>
+  <script defer src="src/state.js"></script>
+  <script defer src="src/potentiometer.js"></script>
+  <script defer src="src/levels.js"></script>
+  <script defer src="src/simulation.js"></script>
+  <script defer src="src/collisions.js"></script>
+  <script defer src="src/input.js"></script>
+  <script defer src="src/audio.js"></script>
+  <script defer src="src/renderTerrace.js"></script>
+  <script defer src="src/renderPotentiometer.js"></script>
+  <script defer src="src/renderEntities.js"></script>
+  <script defer src="src/renderHud.js"></script>
+  <script defer src="src/screens.js"></script>
+  <script defer src="src/main.js"></script>
+</body>
+</html>
