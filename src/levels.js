@@ -55,13 +55,13 @@
         { id: "L1-Bumper-TopB", x1: 955, y1: 145, x2: 845, y2: 175, label: "Upper Canopy Deflector" }
       ],
       shields: [
-        { id: "L1-Shield-A", x1: 285, y1: 292, x2: 410, y2: 252, label: "Stone Baffle" },
-        { id: "L1-Shield-B", x1: 995, y1: 292, x2: 870, y2: 252, label: "Stone Baffle" }
+        { id: "L1-Shield-A", x1: 285, y1: 286, x2: 410, y2: 244, label: "Stone Baffle" },
+        { id: "L1-Shield-B", x1: 995, y1: 286, x2: 870, y2: 244, label: "Stone Baffle" }
       ],
       knots: [
-        { id: "L1-Knot-1", x: 350, y: 465, baseRadius: 21, maxRadius: 34, growthRate: 0.45 },
-        { id: "L1-Knot-2", x: 930, y: 465, baseRadius: 21, maxRadius: 34, growthRate: 0.45 },
-        { id: "L1-Knot-3", x: 640, y: 285, baseRadius: 24, maxRadius: 38, growthRate: 0.4 }
+        { id: "L1-Knot-1", x: 335, y: 496, baseRadius: 19, maxRadius: 30, growthRate: 0.4 },
+        { id: "L1-Knot-2", x: 945, y: 496, baseRadius: 19, maxRadius: 30, growthRate: 0.4 },
+        { id: "L1-Knot-3", x: 640, y: 285, baseRadius: 24, maxRadius: 38, growthRate: 0.35 }
       ],
       railBuds: [
         { ratio: 0.18, side: -1 },
@@ -122,11 +122,12 @@
         { id: "L2-Shield-B", x1: 1000, y1: 315, x2: 850, y2: 255, label: "East Terrace Shield" }
       ],
       knots: [
-        { id: "L2-Knot-1", x: 350, y: 405, baseRadius: 20, maxRadius: 36, growthRate: 1.05, swayAmpX: 16, swayAmpY: 8, swaySpeed: 1.5 },
-        { id: "L2-Knot-2", x: 930, y: 405, baseRadius: 20, maxRadius: 36, growthRate: 1.05, swayAmpX: 16, swayAmpY: 8, swaySpeed: 1.5 },
-        { id: "L2-Knot-3", x: 265, y: 260, baseRadius: 18, maxRadius: 32, growthRate: 0.9, swayAmpX: 0, swayAmpY: 14, swaySpeed: 1.8 },
-        { id: "L2-Knot-4", x: 1015, y: 260, baseRadius: 18, maxRadius: 32, growthRate: 0.9, swayAmpX: 0, swayAmpY: 14, swaySpeed: 1.8 },
-        { id: "L2-Knot-5", x: 475, y: 335, baseRadius: 18, maxRadius: 31, growthRate: 0.85, swayAmpX: 10, swayAmpY: 10, swaySpeed: 1.2 }
+        { id: "L2-Knot-1", x: 350, y: 396, baseRadius: 18, maxRadius: 33, growthRate: 0.95, swayAmpX: 14, swayAmpY: 6, swaySpeed: 1.5 },
+        { id: "L2-Knot-2", x: 930, y: 396, baseRadius: 18, maxRadius: 33, growthRate: 0.95, swayAmpX: 14, swayAmpY: 6, swaySpeed: 1.5 },
+        { id: "L2-Knot-3", x: 265, y: 260, baseRadius: 18, maxRadius: 32, growthRate: 0.85, swayAmpX: 0, swayAmpY: 12, swaySpeed: 1.8 },
+        { id: "L2-Knot-4", x: 1015, y: 260, baseRadius: 18, maxRadius: 32, growthRate: 0.85, swayAmpX: 0, swayAmpY: 12, swaySpeed: 1.8 },
+        { id: "L2-Knot-5", x: 475, y: 335, baseRadius: 17, maxRadius: 30, growthRate: 0.8, swayAmpX: 10, swayAmpY: 8, swaySpeed: 1.2 },
+        { id: "L2-Knot-6", x: 805, y: 335, baseRadius: 17, maxRadius: 30, growthRate: 0.8, swayAmpX: 10, swayAmpY: 8, swaySpeed: 1.2 }
       ],
       railBuds: [
         { ratio: 0.14, side: -1 },
